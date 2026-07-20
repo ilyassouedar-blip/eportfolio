@@ -97,4 +97,31 @@
 	}
 
 
+	/* ── Formspree AJAX submission ── */
+	var contactForm = document.getElementById('contact-form');
+	var formSuccess = document.getElementById('form-success');
+
+	if (contactForm && formSuccess) {
+		contactForm.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var data = new FormData(contactForm);
+			fetch(contactForm.action, {
+				method: 'POST',
+				body: data,
+				headers: { 'Accept': 'application/json' }
+			}).then(function (res) {
+				if (res.ok) {
+					contactForm.style.display = 'none';
+					formSuccess.style.display = 'flex';
+				} else {
+					res.json().then(function (json) {
+						alert(json.errors ? json.errors.map(function(e){ return e.message; }).join(', ') : 'Something went wrong. Please try again.');
+					});
+				}
+			}).catch(function () {
+				alert('Network error. Please try again.');
+			});
+		});
+	}
+
 })();

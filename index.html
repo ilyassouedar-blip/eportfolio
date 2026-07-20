@@ -393,7 +393,7 @@
 				<p class="page-desc">A question, an opportunity? Feel free to reach out.</p>
 			</div>
 			<div class="page-content contact-layout">
-				<form class="contact-form" method="post" action="#">
+				<form class="contact-form" id="contact-form" method="POST" action="https://formspree.io/f/xjgnrlvg">
 					<div class="form-row">
 						<div class="form-group">
 							<label for="name">Name</label>
@@ -424,6 +424,11 @@
 						</button>
 					</div>
 				</form>
+
+				<div id="form-success" class="form-success" style="display:none;">
+					<span class="form-success-icon">✓</span>
+					<p>Your message has been sent! I'll get back to you soon.</p>
+				</div>
 
 				<div class="contact-aside">
 					<h3>Find me on</h3>

@@ -752,6 +752,33 @@ strong, b { color: var(--navy); }
 	transform: translateX(4px);
 }
 
+/* Success message */
+.form-success {
+	display: -webkit-flex;
+	display: flex;
+	-webkit-align-items: center;
+	align-items: center;
+	gap: 0.75rem;
+	background: rgba(0, 180, 216, 0.08);
+	border: 1px solid rgba(0, 180, 216, 0.35);
+	border-radius: var(--r);
+	padding: 1rem 1.25rem;
+	margin-bottom: 1rem;
+}
+
+.form-success-icon {
+	font-size: 1.2rem;
+	color: var(--cyan);
+	font-weight: 700;
+}
+
+.form-success p {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--navy);
+	font-weight: 500;
+}
+
 /* Panneau latéral */
 .contact-aside {
 	-webkit-flex: 0 0 220px;
