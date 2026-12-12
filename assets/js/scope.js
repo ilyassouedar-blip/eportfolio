@@ -7,7 +7,6 @@
 	var W, H, dpr, t0 = performance.now();
 	var bootStart = null;          /* allumage de l'écran */
 	var demod = 0, demodT = 0;     /* 0 = signal FM, 1 = message démodulé seul */
-	var mx = null;                 /* curseur de mesure A suit la souris, B est fixe au centre */
 
 	function size() {
 		dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -102,26 +101,6 @@
 		ctx.fillStyle = '#3ddc97'; ctx.fillText('2   1.00 V/div', tx + 112, ty);
 		ctx.fillStyle = 'rgba(201,216,211,0.8)'; ctx.fillText('50.0 \u00b5s/div', tx + 224, ty);
 		ctx.fillStyle = 'rgba(201,216,211,0.55)'; ctx.fillText(demod > 0.5 ? 'DEMOD  message out' : 'FM  fc \u2248 200 kHz', tx + 224, ty + 18);
-		/* curseurs de mesure : A suit la souris, B reste au centre */
-		if (mx !== null && !reduce && bo > 0.9) {
-			var xa = Math.max(0, Math.min(W, mx)), xb = W / 2, divx = W / 14, divy = H / 8;
-			var dt = (xa - xb) / divx * 50, dv = -(fm(xa) - fm(xb)) / divy * 2;
-			ctx.save(); ctx.setLineDash([5, 5]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(243,248,245,0.55)';
-			ctx.beginPath(); ctx.moveTo(xa + 0.5, 0); ctx.lineTo(xa + 0.5, H); ctx.moveTo(xb + 0.5, 0); ctx.lineTo(xb + 0.5, H); ctx.stroke();
-			ctx.setLineDash([]); ctx.fillStyle = '#f3f8f5';
-			[[xa, fm(xa)], [xb, fm(xb)]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0] + 0.5, p[1], 3.5, 0, 6.2832); ctx.fill(); });
-			ctx.font = '700 11px "Instrument Sans", sans-serif'; ctx.textBaseline = 'top';
-			ctx.fillText('A', xa + 6, 8); ctx.fillText('B', xb + 6, 8);
-			if (W >= 700) {
-				var adt = Math.abs(dt), f = adt > 1 ? 1000 / adt : 0;
-				ctx.font = '600 12px "Instrument Sans", sans-serif';
-				ctx.fillStyle = 'rgba(243,248,245,0.9)';
-				ctx.fillText('\u0394t ' + dt.toFixed(0) + ' \u00b5s', tx, ty + 44);
-				ctx.fillText('\u0394V ' + dv.toFixed(2) + ' V', tx + 112, ty + 44);
-				if (f) ctx.fillText('1/\u0394t ' + f.toFixed(1) + ' kHz', tx + 224, ty + 44);
-			}
-			ctx.restore();
-		}
 		/* repère de déclenchement */
 		ctx.fillStyle = '#ffb020';
 		ctx.beginPath(); ctx.moveTo(0, H * 0.40 - 6); ctx.lineTo(10, H * 0.40); ctx.lineTo(0, H * 0.40 + 6); ctx.fill();
@@ -132,15 +111,6 @@
 		if (!reduce) requestAnimationFrame(draw);
 	}
 
-	/* curseurs : la souris sur l'écran de l'accueil */
-	var home = document.getElementById('view-home');
-	if (home && !reduce) {
-		home.addEventListener('mousemove', function (e) {
-			var r = c.getBoundingClientRect();
-			mx = (e.clientY >= r.top && e.clientY <= r.bottom) ? e.clientX - r.left : null;
-		});
-		home.addEventListener('mouseleave', function () { mx = null; });
-	}
 	/* démodulation : on passe sur « Explore My Work » */
 	var btn = document.querySelector('.hero-buttons .btn-outline');
 	if (btn) {
