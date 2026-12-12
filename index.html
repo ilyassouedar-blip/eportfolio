@@ -70,8 +70,8 @@
 				</div>
 
 				<div class="intro-para">
-					<p>I am currently a second-year student at ENSEEIHT, pursuing a degree in Electronics and Electrical Engineering. After completing a DUT in Electrical Engineering and Industrial Computing and an ATS preparatory class, I built strong technical foundations and a genuine passion for electronics as a whole.</p>
-					<p>I stay open to a wide range of domains and applications — from embedded systems and signal processing to fields like aerospace, where electronics play a critical role in developing cutting-edge technologies. I'm eager to keep learning, explore new technologies, and contribute to ambitious projects wherever they take me.</p>
+					<p>I am a second-year student at ENSEEIHT (Toulouse INP), pursuing a degree in Electronics and Electrical Engineering. After a DUT in Electrical Engineering and Industrial Computing and an ATS preparatory class, I built strong foundations in analog and digital electronics.</p>
+					<p>I am especially interested in <strong>embedded AI</strong> and in <strong>analog and digital electronics</strong>: from analog and RF chains (VCO, PLL, amplifiers, PCB) to FPGA design in VHDL and TinyML deployed on microcontrollers. I am drawn to aerospace and space systems, where these skills come together, and I am looking for a 3-month internship starting in June 2027.</p>
 				</div>
 			</div>
 
@@ -92,13 +92,58 @@
 			<div class="page-header">
 				<p class="page-tag">01 / Engineering Course</p>
 				<h2>Engineering Course</h2>
-				<p class="page-desc">Academic background and technical projects.</p>
+				<p class="page-desc">Academic background and technical projects: analog and digital electronics, FPGA and embedded AI.</p>
 			</div>
 			<div class="page-content">
 
 				<!-- Technical Projects -->
 				<div class="subsection-title">Technical Projects</div>
 				<div class="projects-grid">
+
+					<div class="project-card">
+						<div class="project-body">
+							<div class="project-meta"><span class="project-badge">Personal Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">PPG-Edge — Embedded AI for PPG Anomaly Detection</h3>
+							<p class="project-desc">End-to-end TinyML pipeline for real-time PPG anomaly detection. Generated a physiologically realistic synthetic PPG signal, cleaned it with Butterworth and Savitzky-Golay filtering, and trained a logistic regression classifier in Python. The model was then converted and deployed as C++ firmware on an ESP32-S3 target simulated in Wokwi. Versioned and published on GitHub.</p>
+							<div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">C++</span><span class="stack-tag">TinyML</span><span class="stack-tag">ESP32-S3</span><span class="stack-tag">Git</span></div>
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-img-wrap">
+							<img src="images/fpga-nexys.jpg" alt="Nexys A7 (Artix-7) board with oscilloscope validating the acquisition chain" />
+						</div>
+						<div class="project-body">
+							<div class="project-meta"><span class="project-badge">Group Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">FPGA Acquisition Front-End</h3>
+							<p class="project-desc">Acquisition front-end on a Digilent Artix-7 FPGA, written in VHDL with Vivado. Sampled an analog input with the XADC and validated the conversion with an R-2R DAC, then implemented a digital filter verified with a step-response testbench, followed by derivation and frequency measurement stages.</p>
+							<div class="project-stack"><span class="stack-tag">VHDL</span><span class="stack-tag">Vivado</span><span class="stack-tag">Artix-7</span><span class="stack-tag">XADC</span></div>
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-img-wrap">
+							<img src="images/fm-boards.jpg" alt="FM receiver boards built on PCB and tested with an oscilloscope" />
+						</div>
+						<div class="project-body">
+							<div class="project-meta"><span class="project-badge">Pair Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">FM Infrared Transmitter &amp; Receiver</h3>
+							<p class="project-desc">Design of a complete FM link through an infrared channel. Transmitter: astable VCO (about 200 kHz carrier) and optical stage. Receiver: selective cascode amplifier, differential pair with clipper, PLL demodulation, audio filter and class-AB power amplifier. Sized and simulated in PSpice, then built on PCB and measured on the bench, comparing theory, simulation and measurement.</p>
+							<div class="project-stack"><span class="stack-tag">PSpice</span><span class="stack-tag">KiCad</span><span class="stack-tag">PLL</span><span class="stack-tag">Analog</span></div>
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-img-wrap">
+							<img src="images/uart-rfid.jpg" alt="PIC18 development board with RFID click module" />
+						</div>
+						<div class="project-body">
+							<div class="project-meta"><span class="project-badge">Course Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">UART Link: RFID Reader &amp; Servomotor</h3>
+							<p class="project-desc">Microcontroller project on a PIC18F23K22 programmed in C. Implemented the UART communication and the power-up and initialization sequence of an RFID click board (CR95HF) so that a tag can be identified and used to command a servomotor.</p>
+							<div class="project-stack"><span class="stack-tag">C</span><span class="stack-tag">PIC18</span><span class="stack-tag">UART</span><span class="stack-tag">RFID</span></div>
+						</div>
+					</div>
 
 					<div class="project-card">
 						<div class="project-img-wrap">
