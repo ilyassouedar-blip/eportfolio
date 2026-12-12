@@ -79,6 +79,24 @@
 		f.addColorStop(0, 'rgba(12,26,33,0)'); f.addColorStop(1, 'rgba(12,26,33,1)');
 		ctx.fillStyle = f; ctx.fillRect(0, H * 0.7, W, H * 0.3);
 
+
+		/* lecture façon oscilloscope, en haut à droite */
+		if (W >= 700) {
+		ctx.save();
+		ctx.font = '600 12px "Instrument Sans", sans-serif';
+		ctx.textBaseline = 'top';
+		var tx = Math.max(W - 372, W * 0.52), ty = 22;
+		ctx.fillStyle = '#ffb020'; ctx.fillText('1   2.00 V/div', tx, ty);
+		ctx.fillStyle = '#3ddc97'; ctx.fillText('2   1.00 V/div', tx + 112, ty);
+		ctx.fillStyle = 'rgba(201,216,211,0.8)'; ctx.fillText('50.0 \u00b5s/div', tx + 224, ty);
+		ctx.fillStyle = 'rgba(201,216,211,0.55)'; ctx.fillText('FM  fc \u2248 200 kHz', tx + 224, ty + 18);
+		/* repère de déclenchement */
+		ctx.fillStyle = '#ffb020';
+		ctx.beginPath(); ctx.moveTo(0, H * 0.40 - 6); ctx.lineTo(10, H * 0.40); ctx.lineTo(0, H * 0.40 + 6); ctx.fill();
+		ctx.fillStyle = '#3ddc97';
+		ctx.beginPath(); ctx.moveTo(0, H * 0.74 - 6); ctx.lineTo(10, H * 0.74); ctx.lineTo(0, H * 0.74 + 6); ctx.fill();
+		ctx.restore();
+		}
 		if (!reduce) requestAnimationFrame(draw);
 	}
 
