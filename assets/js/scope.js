@@ -72,7 +72,8 @@
 
 		/* voile pour garder le texte lisible à gauche */
 		var v = ctx.createLinearGradient(0, 0, W, 0);
-		v.addColorStop(0, 'rgba(12,26,33,0.92)'); v.addColorStop(0.45, 'rgba(12,26,33,0.55)'); v.addColorStop(1, 'rgba(12,26,33,0)');
+		var te = W < 700 ? 1 : Math.min(0.66, 700 / W); /* le texte reste sur fond calme, les traces vivent à droite */
+		v.addColorStop(0, 'rgba(12,26,33,0.97)'); v.addColorStop(te, W < 700 ? 'rgba(12,26,33,0.82)' : 'rgba(12,26,33,0.93)'); v.addColorStop(Math.min(1, te + 0.18), 'rgba(12,26,33,0.1)'); v.addColorStop(1, 'rgba(12,26,33,0)');
 		ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 		/* fondu bas vers le fond de l'accueil */
 		var f = ctx.createLinearGradient(0, H * 0.7, 0, H);
