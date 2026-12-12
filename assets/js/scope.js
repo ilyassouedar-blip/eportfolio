@@ -1,0 +1,88 @@
+/* Écran d'oscilloscope de l'accueil : un signal FM (voie 1, ambre) et son message démodulé (voie 2, vert) */
+(function () {
+	var c = document.getElementById('scope');
+	if (!c) return;
+	var ctx = c.getContext('2d');
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var W, H, dpr, t0 = performance.now();
+
+	function size() {
+		dpr = Math.min(window.devicePixelRatio || 1, 2);
+		W = c.clientWidth; H = c.clientHeight;
+		c.width = W * dpr; c.height = H * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	}
+
+	function grid() {
+		var cols = 14, rows = 8, i, x, y;
+		ctx.lineWidth = 1;
+		ctx.strokeStyle = 'rgba(61,220,151,0.07)';
+		ctx.beginPath();
+		for (i = 0; i <= cols; i++) { x = Math.round(W * i / cols) + 0.5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+		for (i = 0; i <= rows; i++) { y = Math.round(H * i / rows) + 0.5; ctx.moveTo(0, y); ctx.lineTo(W, y); }
+		ctx.stroke();
+		ctx.strokeStyle = 'rgba(61,220,151,0.16)';
+		ctx.beginPath();
+		ctx.moveTo(0, H / 2 + 0.5); ctx.lineTo(W, H / 2 + 0.5);
+		ctx.moveTo(W / 2 + 0.5, 0); ctx.lineTo(W / 2 + 0.5, H);
+		ctx.stroke();
+		/* graduations fines sur les axes */
+		ctx.strokeStyle = 'rgba(61,220,151,0.22)';
+		ctx.beginPath();
+		for (i = 0; i <= cols * 5; i++) { x = Math.round(W * i / (cols * 5)) + 0.5; ctx.moveTo(x, H / 2 - 4); ctx.lineTo(x, H / 2 + 4); }
+		ctx.stroke();
+	}
+
+	function trace(fn, color, glow, width) {
+		ctx.save();
+		ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+		ctx.strokeStyle = color; ctx.lineWidth = width;
+		ctx.shadowColor = glow; ctx.shadowBlur = 10;
+		ctx.beginPath();
+		for (var x = 0; x <= W; x += 2) {
+			var y = fn(x);
+			if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+		}
+		ctx.stroke();
+		ctx.restore();
+	}
+
+	function draw(now) {
+		if (c.clientWidth !== W || c.clientHeight !== H) size();
+		if (!W || !H) { if (!reduce) requestAnimationFrame(draw); return; }
+		var t = reduce ? 2.2 : (now - t0) / 1000;
+		ctx.clearRect(0, 0, W, H);
+		/* halo d'écran */
+		var g = ctx.createRadialGradient(W * 0.72, H * 0.45, 20, W * 0.72, H * 0.45, W * 0.7);
+		g.addColorStop(0, 'rgba(61,220,151,0.10)'); g.addColorStop(1, 'rgba(61,220,151,0)');
+		ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+		grid();
+
+		var span = Math.max(W, 900);
+		/* message : sinusoïde lente ; porteuse modulée en fréquence par ce message */
+		var msg = function (x) { return Math.sin((x / span) * Math.PI * 2 * 1.6 - t * 0.9); };
+		var phase = function (x) {
+			/* porteuse + intégrale du message (-cos) = modulation de fréquence */
+			var fc = 0.024, u = (x / span) * Math.PI * 2 * 1.6 - t * 0.9;
+			return x * fc * 2 * Math.PI - 5.2 * Math.cos(u) - t * 4;
+		};
+		var amp = H * 0.13;
+		trace(function (x) { return H * 0.40 + Math.sin(phase(x)) * amp; }, '#ffb020', 'rgba(255,176,32,0.7)', 2);
+		trace(function (x) { return H * 0.74 - msg(x) * amp * 0.9; }, '#3ddc97', 'rgba(61,220,151,0.7)', 2.2);
+
+		/* voile pour garder le texte lisible à gauche */
+		var v = ctx.createLinearGradient(0, 0, W, 0);
+		v.addColorStop(0, 'rgba(12,26,33,0.92)'); v.addColorStop(0.45, 'rgba(12,26,33,0.55)'); v.addColorStop(1, 'rgba(12,26,33,0)');
+		ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+		/* fondu bas vers le fond de l'accueil */
+		var f = ctx.createLinearGradient(0, H * 0.7, 0, H);
+		f.addColorStop(0, 'rgba(12,26,33,0)'); f.addColorStop(1, 'rgba(12,26,33,1)');
+		ctx.fillStyle = f; ctx.fillRect(0, H * 0.7, W, H * 0.3);
+
+		if (!reduce) requestAnimationFrame(draw);
+	}
+
+	size();
+	window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+	requestAnimationFrame(draw);
+})();

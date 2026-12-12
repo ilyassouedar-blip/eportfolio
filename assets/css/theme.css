@@ -1,0 +1,150 @@
+/* ==================================================
+   THÈME « SIGNAL » — banc de mesure
+   Papier de labo, encre, écran d'oscilloscope
+   (chargé après custom.css : il ne change aucun contenu)
+   ================================================== */
+
+@font-face { font-family:'Bricolage Grotesque'; font-weight:200 800; font-display:swap;
+  src:url('../fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Bricolage Grotesque'; font-weight:200 800; font-display:swap;
+  src:url('../fonts/bricolage-grotesque-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Instrument Sans'; font-weight:400 700; font-display:swap;
+  src:url('../fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Instrument Sans'; font-weight:400 700; font-display:swap;
+  src:url('../fonts/instrument-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root {
+	--paper:   #eef1ee;
+	--ink:     #10222b;
+	--scope:   #0c1a21;
+	--scope-2: #13262f;
+	--amber:   #ffb020;
+	--phos:    #3ddc97;
+	--teal:    #0e6b5c;
+	--teal-dk: #094b41;
+
+	--blue:    var(--teal);
+	--blue-dk: var(--teal-dk);
+	--blue-lt: rgba(14,107,92,.09);
+	--cyan:    #b87800;
+	--cyan-lt: rgba(255,176,32,.14);
+	--navy:    var(--ink);
+	--bg:      var(--paper);
+	--surface: #f7f9f7;
+	--muted:   #4d6360;
+	--border:  rgba(16,34,43,.14);
+	--border-c:rgba(255,176,32,.45);
+	--shadow-s:0 1px 2px rgba(16,34,43,.06);
+	--shadow-m:0 6px 22px rgba(16,34,43,.10);
+	--shadow-l:0 14px 44px rgba(16,34,43,.16);
+	--r: 6px;
+	--display: 'Bricolage Grotesque', 'Space Grotesk', sans-serif;
+	--text: 'Instrument Sans', 'Space Grotesk', sans-serif;
+}
+
+body { font-family: var(--text); font-size: 1.02rem; background: var(--paper); color: var(--ink); }
+h1,h2,h3,h4 { font-family: var(--display); color: var(--ink); letter-spacing: -0.025em; font-weight: 700; }
+p { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+/* ---------- Barre de navigation : cadre de l'instrument ---------- */
+#navbar { background: var(--scope); border-bottom: 1px solid #1f3640; box-shadow: none;
+	-webkit-backdrop-filter: none; backdrop-filter: none; }
+#navbar::after { height: 2px; background: var(--amber); width: 64px; left: 2.5rem; right: auto; bottom: -1px; }
+.nav-logo { color: #f1f6f3 !important; font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.02rem; text-transform: none; }
+.logo-dot { background: var(--phos); box-shadow: 0 0 0 4px rgba(61,220,151,.18), 0 0 14px rgba(61,220,151,.7); }
+.nav-link { color: #9fb4ae !important; font-family: var(--text); font-size: 0.9rem; font-weight: 500;
+	letter-spacing: 0; text-transform: none; padding: 0.5rem 0.85rem; border-radius: 4px !important; border-bottom: 2px solid transparent !important; }
+.nav-link:hover { color: #fff !important; background: rgba(255,255,255,.06); }
+.nav-link.active { color: #fff !important; background: transparent; border-bottom-color: var(--amber) !important; }
+.btn-cv { color: #e8f1ed !important; border: 1px solid #36505a !important; background: transparent !important;
+	font-family: var(--text); font-size: 0.82rem; font-weight: 600; letter-spacing: 0; text-transform: none; border-radius: 4px; box-shadow: none; }
+.btn-cv:hover { border-color: var(--amber) !important; color: var(--amber) !important; background: rgba(255,176,32,.08) !important; }
+.btn-cv-en { color: #e8f1ed !important; border-color: #36505a !important; }
+
+/* ---------- Accueil : l'écran d'oscilloscope ---------- */
+#view-home { background: var(--scope); }
+#scope { position: absolute; left: 0; top: var(--nav-h); width: 100%; height: 640px; z-index: 0; display: block; pointer-events: none; }
+.hero-blob { display: none; }
+.hero-section { z-index: 1; padding-top: 5.5rem; }
+.hero-text h1 { color: #f3f8f5; font-size: clamp(3.2rem, 7vw, 5.6rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; }
+.name-accent { background: none !important; -webkit-text-fill-color: #f3f8f5 !important; color: #f3f8f5 !important; }
+.hero-subtitle { color: #c4d4cf; font-size: 1.2rem; font-family: var(--text); }
+.hero-school { color: var(--amber) !important; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.btn-primary { background: var(--amber) !important; color: #1b1500 !important; border: 0 !important; border-radius: 4px;
+	font-family: var(--text); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 0.98rem; box-shadow: 0 6px 24px rgba(255,176,32,.28); }
+.btn-primary:hover { background: #ffc24d !important; transform: translateY(-1px); }
+.btn-outline { color: #f3f8f5 !important; border: 1px solid #4c6a72 !important; background: transparent !important; border-radius: 4px;
+	font-family: var(--text); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.98rem; }
+.btn-outline:hover { border-color: var(--phos) !important; color: var(--phos) !important; }
+.intro-para { border-top: 1px solid #2a4651; }
+.intro-para p { color: #c9d8d3; font-size: 1.02rem; max-width: 60ch; }
+.intro-para strong { color: #fff; }
+.profile-ring { border-radius: 50%; background: conic-gradient(from 210deg, var(--amber), var(--phos), var(--amber)); box-shadow: 0 0 60px rgba(61,220,151,.16); padding: 5px; box-sizing: border-box; }
+.profile-ring::before, .profile-ring::after { border-color: rgba(61,220,151,.25); }
+.profile-frame { border-color: var(--scope); }
+.pitch-section { background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding-top: 3rem; padding-bottom: 4rem; }
+.video-label { color: var(--teal); font-family: var(--display); font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+.video-wrapper { border-radius: 6px; border: 1px solid var(--border); box-shadow: var(--shadow-s); }
+
+/* ---------- En-têtes de pages : une trace sinusoïdale ---------- */
+.page-header { background: var(--paper); border-bottom: 0; text-align: left;
+	padding: 3.6rem max(2rem, calc((100% - var(--max-w)) / 2 + 2.5rem)) 1.6rem; }
+.page-header::before { display: none; }
+.page-header::after { content: ''; display: block; width: 190px; height: 16px; margin-top: 1.2rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='16' viewBox='0 0 190 16'%3E%3Cpath d='M0 8 C9 -3 19 -3 28 8 S47 19 57 8 S76 -3 85 8 S104 19 114 8 S133 -3 142 8 S161 19 171 8 S185 2 190 8' fill='none' stroke='%23ffb020' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.page-tag { display: none; }
+.page-header h2 { background: none; -webkit-text-fill-color: var(--ink); color: var(--ink); font-size: clamp(2.2rem, 4.4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 0.5rem; }
+.page-desc { color: var(--muted); font-size: 1.1rem; max-width: 56ch; }
+.page-content { background: transparent; border: 0; box-shadow: none; padding-top: 1.2rem; }
+.btn-back { color: var(--teal); font-family: var(--text); font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+/* ---------- Titres de blocs ---------- */
+.subsection-title { font-family: var(--display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--ink); }
+.subsection-title::after { background: var(--border); height: 1px; }
+.group-icon { background: var(--ink); border: 0; color: #fff; border-radius: 8px; box-shadow: inset 0 -3px 0 var(--amber); }
+.group-desc { color: var(--muted); font-size: 1rem; }
+
+/* ---------- Cartes ---------- */
+.project-card, .activity-card, .skill-card, .timeline-card, .contact-form, .contact-aside, .lang-chip {
+	background: #fff; border: 1px solid var(--border); box-shadow: none; border-radius: var(--r); }
+.project-card:hover, .activity-card:hover, .skill-card:hover, .timeline-card:hover { box-shadow: var(--shadow-m); transform: none; border-color: rgba(255,176,32,.7); }
+#view-engineering .project-card::before { background: var(--amber); width: 4px; }
+.skill-card::before { background: var(--amber); height: 3px; }
+.project-title, .activity-title { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.project-desc, .activity-desc { color: #2b3f47; line-height: 1.7; }
+.project-badge, .activity-tag { background: transparent; color: var(--teal-dk); border: 1px solid rgba(14,107,92,.35);
+	font-family: var(--text); font-size: 0.76rem; font-weight: 600; letter-spacing: 0; text-transform: none; border-radius: 999px; }
+.stack-tag { background: rgba(14,107,92,.09); color: var(--teal-dk); font-family: var(--text); font-size: 0.8rem; font-weight: 600;
+	letter-spacing: 0; text-transform: none; border-radius: 4px; border: 0; }
+.skill-icon { background: var(--ink); color: #fff; border-radius: 10px; box-shadow: inset 0 -3px 0 var(--amber); }
+.skill-title { font-family: var(--display); font-size: 1.25rem; color: var(--ink); }
+
+/* ---------- Frise ---------- */
+.timeline::before { background: linear-gradient(180deg, var(--amber), var(--phos)); width: 3px; border-radius: 3px; }
+.timeline-dot { background: var(--amber); border-color: var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.timeline-period { font-family: var(--text); color: var(--muted); font-size: 0.85rem; letter-spacing: 0; font-weight: 600; }
+.timeline-status { background: rgba(255,176,32,.16); color: #7a5000; border: 0; font-family: var(--text); text-transform: none; letter-spacing: 0; font-size: 0.78rem; }
+.timeline-school-logo { background: var(--ink); box-shadow: inset 0 -3px 0 var(--amber); font-family: var(--display); }
+.timeline-school { font-family: var(--display); letter-spacing: -0.02em; }
+.timeline-program { color: var(--teal); font-weight: 600; }
+
+/* ---------- Langues, formulaire, contact ---------- */
+.lang-level { color: var(--teal); font-family: var(--text); letter-spacing: 0; text-transform: none; font-weight: 600; }
+.mobility-lead { font-family: var(--display); font-size: 1.35rem; line-height: 1.45; letter-spacing: -0.01em; }
+.contact-form input, .contact-form textarea, .contact-form select { border-radius: 4px; border: 1px solid rgba(16,34,43,.25); background: #fff; font-family: var(--text); }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(255,176,32,.35); }
+.btn-send { background: var(--ink) !important; color: #fff !important; border-radius: 4px; font-family: var(--text); letter-spacing: 0; text-transform: none; box-shadow: inset 0 -3px 0 var(--amber); }
+.btn-send:hover { background: #1b3744 !important; }
+.contact-link { border-radius: 4px; border: 1px solid var(--border); background: #fff; }
+.contact-link:hover { border-color: var(--amber); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media screen and (max-width: 900px) { #scope { height: 560px; } .page-header { padding: 3rem 1.5rem 1.2rem; } }
+
+.contact-form, .contact-aside { padding: 1.8rem; }
+.contact-form label, .contact-aside h3 { text-transform: none; letter-spacing: 0; font-family: var(--text); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
