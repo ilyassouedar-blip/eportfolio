@@ -210,14 +210,13 @@ p { color: var(--ink); }
 .btn-back:hover { border-color: var(--amber); }
 
 /* Menu mobile */
-#nav-toggle { display: none; width: 42px; height: 42px; border: 1px solid #36505a; border-radius: 4px; background: transparent; cursor: pointer; padding: 0; position: relative; }
-#nav-toggle span, #nav-toggle::before, #nav-toggle::after { content: ''; position: absolute; left: 11px; right: 11px; height: 2px; background: #e8f1ed; border-radius: 2px; transition: transform .2s, opacity .2s; }
-#nav-toggle::before { top: 14px; } #nav-toggle span { top: 20px; } #nav-toggle::after { top: 26px; }
-#navbar.menu-open #nav-toggle::before { transform: translateY(6px) rotate(45deg); }
-#navbar.menu-open #nav-toggle span { opacity: 0; }
-#navbar.menu-open #nav-toggle::after { transform: translateY(-6px) rotate(-45deg); }
+#nav-toggle { display: none; align-items: center; gap: .45rem; height: 42px; padding: 0 .8rem; border: 1px solid #36505a; border-radius: 4px; background: transparent; color: #e8f1ed; cursor: pointer; font: 600 .9rem/1 var(--text); }
+#nav-toggle svg { display: block; flex: none; }
+#nav-toggle .ic-close { display: none; }
+#navbar.menu-open #nav-toggle .ic-open { display: none; }
+#navbar.menu-open #nav-toggle .ic-close { display: block; }
 @media screen and (max-width: 980px) {
-	#nav-toggle { display: block; order: 3; }
+	#nav-toggle { display: inline-flex; order: 3; }
 	#navbar { gap: .6rem; }
 	.cv-group { margin-left: auto; }
 	.nav-links { display: none !important; }
@@ -226,3 +225,6 @@ p { color: var(--ink); }
 	#navbar.menu-open .nav-link { font-size: 1.05rem; padding: .85rem .6rem; border-bottom: 1px solid #1f3640 !important; border-radius: 0 !important; }
 }
 @media screen and (max-width: 560px) { .btn-cv { padding: .38rem .55rem; font-size: .72rem; } .hero-section { padding: 2.2rem 1.4rem 2rem; } .hero-text h1 { font-size: 3.2rem; } .btn-back { margin-left: 1.2rem; } }
+
+#nav-toggle, #nav-toggle .nav-toggle-label { text-transform: none; letter-spacing: 0; box-shadow: none; line-height: 1; }
+#nav-toggle { border: 1px solid #36505a !important; min-width: 0; }
