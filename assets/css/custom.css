@@ -1688,3 +1688,38 @@ strong, b { color: var(--navy); }
 	h1 { font-size: 1.9rem; }
 	.btn-primary, .btn-outline { padding: 0.6rem 1.2rem; font-size: 0.74rem; }
 }
+
+/* ========================================
+   DESIGN COMPLET : Projects / Skills / Journey
+   ======================================== */
+.group-desc {
+	margin: -0.4rem 0 1.2rem;
+	color: var(--muted);
+	font-size: 0.92rem;
+}
+.page-content .subsection-title { margin-top: 2.4rem; }
+.page-content .subsection-title:first-child { margin-top: 0; }
+
+.skills-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 1.2rem;
+}
+.skill-card {
+	background: var(--white);
+	border: 1px solid var(--border);
+	border-radius: var(--r);
+	box-shadow: var(--shadow-s);
+	padding: 1.4rem 1.6rem;
+	transition: box-shadow 0.25s, transform 0.25s;
+}
+.skill-card:hover { box-shadow: var(--shadow-m); transform: translateY(-2px); }
+.skill-title {
+	margin: 0 0 0.9rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--navy);
+}
+.skills-languages { margin-top: 2rem; }
+.journey-gap { margin-top: 3rem !important; }
+.timeline { margin-top: 1.4rem; }

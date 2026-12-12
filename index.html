@@ -21,10 +21,9 @@
 
 			<ul class="nav-links">
 				<li><a href="#" class="nav-link" data-section="home">Welcome</a></li>
-				<li><a href="#" class="nav-link" data-section="engineering">Engineering</a></li>
-				<li><a href="#" class="nav-link" data-section="sustainability">Sustainability</a></li>
-				<li><a href="#" class="nav-link" data-section="mobility">Mobility</a></li>
-				<li><a href="#" class="nav-link" data-section="career">Career</a></li>
+				<li><a href="#" class="nav-link" data-section="engineering">Projects</a></li>
+				<li><a href="#" class="nav-link" data-section="skills">Skills</a></li>
+				<li><a href="#" class="nav-link" data-section="career">Journey</a></li>
 				<li><a href="#" class="nav-link" data-section="sport">Activities</a></li>
 				<li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
 			</ul>
@@ -90,17 +89,16 @@
 		═══════════════════════════════════════════ -->
 		<section id="view-engineering" class="view">
 			<div class="page-header">
-				<p class="page-tag">01 / Engineering Course</p>
-				<h2>Engineering Course</h2>
-				<p class="page-desc">Academic background and technical projects: analog and digital electronics, FPGA and embedded AI.</p>
+				<p class="page-tag">01 / Projects</p>
+				<h2>Projects</h2>
+				<p class="page-desc">Embedded AI, FPGA, and analog &amp; digital electronics: what I have designed, built and measured.</p>
 			</div>
 			<div class="page-content">
 
-				<!-- Technical Projects -->
-				<div class="subsection-title">Technical Projects</div>
+				<div class="subsection-title">Embedded AI &amp; Systems</div>
+				<p class="group-desc">TinyML, microcontrollers and embedded control.</p>
 				<div class="projects-grid">
-
-					<div class="project-card">
+<div class="project-card">
 						<div class="project-body">
 							<div class="project-meta"><span class="project-badge">Personal Project</span><span class="project-badge">2026</span></div>
 							<h3 class="project-title">PPG-Edge — Embedded AI for PPG Anomaly Detection</h3>
@@ -108,32 +106,7 @@
 							<div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">C++</span><span class="stack-tag">TinyML</span><span class="stack-tag">ESP32-S3</span><span class="stack-tag">Git</span></div>
 						</div>
 					</div>
-
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/fpga-nexys.jpg" alt="Nexys A7 (Artix-7) board with oscilloscope validating the acquisition chain" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta"><span class="project-badge">Group Project</span><span class="project-badge">2026</span></div>
-							<h3 class="project-title">FPGA Acquisition Front-End</h3>
-							<p class="project-desc">Acquisition front-end on a Digilent Artix-7 FPGA, written in VHDL with Vivado. Sampled an analog input with the XADC and validated the conversion with an R-2R DAC, then implemented a digital filter verified with a step-response testbench, followed by derivation and frequency measurement stages.</p>
-							<div class="project-stack"><span class="stack-tag">VHDL</span><span class="stack-tag">Vivado</span><span class="stack-tag">Artix-7</span><span class="stack-tag">XADC</span></div>
-						</div>
-					</div>
-
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/fm-boards.jpg" alt="FM receiver boards built on PCB and tested with an oscilloscope" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta"><span class="project-badge">Pair Project</span><span class="project-badge">2026</span></div>
-							<h3 class="project-title">FM Infrared Transmitter &amp; Receiver</h3>
-							<p class="project-desc">Design of a complete FM link through an infrared channel. Transmitter: astable VCO (about 200 kHz carrier) and optical stage. Receiver: selective cascode amplifier, differential pair with clipper, PLL demodulation, audio filter and class-AB power amplifier. Sized and simulated in PSpice, then built on PCB and measured on the bench, comparing theory, simulation and measurement.</p>
-							<div class="project-stack"><span class="stack-tag">PSpice</span><span class="stack-tag">KiCad</span><span class="stack-tag">PLL</span><span class="stack-tag">Analog</span></div>
-						</div>
-					</div>
-
-					<div class="project-card">
+<div class="project-card">
 						<div class="project-img-wrap">
 							<img src="images/uart-rfid.jpg" alt="PIC18 development board with RFID click module" />
 						</div>
@@ -144,41 +117,7 @@
 							<div class="project-stack"><span class="stack-tag">C</span><span class="stack-tag">PIC18</span><span class="stack-tag">UART</span><span class="stack-tag">RFID</span></div>
 						</div>
 					</div>
-
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/ppg.jpeg" alt="Connected Cardiac Monitor — PPG signal chain" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Group Project</span>
-							</div>
-							<h3 class="project-title">Connected Cardiac Monitor (PPG)</h3>
-							<p class="project-desc">Developed a complete photoplethysmography (PPG) signal chain, from light capture to pathology detection. Designed the analog front-end: photodiode modeling for light-to-voltage conversion, a differential op-amp stage for signal amplification, and a Rauch filter for analog filtering. Modeled the ADC stage for digitization, followed by digital signal processing techniques to filter the signal and detect cardiac pathologies.</p>
-							<div class="project-stack">
-								<span class="stack-tag">MATLAB</span>
-								<span class="stack-tag">Quartus</span>
-							</div>
-						</div>
-					</div>
-
-						<div class="project-card">
-							<div class="project-img-wrap">
-								<img src="images/snake.png" alt="Snake Game in C" />
-							</div>
-							<div class="project-body">
-								<div class="project-meta">
-									<span class="project-badge">Pair Programming</span>
-								</div>
-								<h3 class="project-title">Snake Game in C</h3>
-								<p class="project-desc">Pair-programming project implementing a customizable Snake game in C. Built a configurable interface allowing the player to choose terrain size, stage/level, and colors for the snake, apple, and stage. Implemented a scoring system with score persistence using file-handling techniques.</p>
-								<div class="project-stack">
-									<span class="stack-tag">C</span>
-								</div>
-							</div>
-						</div>
-
-						<div class="project-card">
+<div class="project-card">
 							<div class="project-img-wrap">
 								<img src="images/drone.png" alt="Quadcopter Design & Modeling" />
 							</div>
@@ -198,183 +137,193 @@
 								</div>
 							</div>
 						</div>
-
+<div class="project-card">
+							<div class="project-img-wrap">
+								<img src="images/snake.png" alt="Snake Game in C" />
+							</div>
+							<div class="project-body">
+								<div class="project-meta">
+									<span class="project-badge">Pair Programming</span>
+								</div>
+								<h3 class="project-title">Snake Game in C</h3>
+								<p class="project-desc">Pair-programming project implementing a customizable Snake game in C. Built a configurable interface allowing the player to choose terrain size, stage/level, and colors for the snake, apple, and stage. Implemented a scoring system with score persistence using file-handling techniques.</p>
+								<div class="project-stack">
+									<span class="stack-tag">C</span>
+								</div>
+							</div>
+						</div>
 				</div>
 
-			</div>
-			<a href="#" class="btn-back" data-back>← Back to Welcome</a>
-		</section>
-
-		<!-- ═══════════════════════════════════════════
-		     SUSTAINABILITY & CIVIC ENGAGEMENT
-		═══════════════════════════════════════════ -->
-		<section id="view-sustainability" class="view">
-			<div class="page-header">
-				<p class="page-tag">02 / Sustainability</p>
-				<h2>Sustainability &amp; Civic Engagement</h2>
-				<p class="page-desc">Environmental awareness, civic actions and responsible engineering.</p>
-			</div>
-			<div class="page-content">
-				<div class="subsection-title">Civic Engagement</div>
+				<div class="subsection-title">FPGA &amp; Digital Electronics</div>
+				<p class="group-desc">Real-time acquisition and processing in VHDL.</p>
 				<div class="projects-grid">
-
-					<div class="project-card">
+<div class="project-card">
 						<div class="project-img-wrap">
-							<img src="images/cordee.jpeg" alt="La Cordée de la Réussite — Student Mentor" />
+							<img src="images/fpga-nexys.jpg" alt="Nexys A7 (Artix-7) board with oscilloscope validating the acquisition chain" />
 						</div>
 						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Volunteer</span>
-							</div>
-							<h3 class="project-title">La Cordée de la Réussite — Student Mentor</h3>
-							<p class="project-desc">Volunteer mentor with La Cordée de la Réussite, supporting middle school students in their academic and career orientation. Helped students explore future study paths and build confidence in their choices, contributing to educational equity and access to opportunity.</p>
+							<div class="project-meta"><span class="project-badge">Group Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">FPGA Acquisition Front-End</h3>
+							<p class="project-desc">Acquisition front-end on a Digilent Artix-7 FPGA, written in VHDL with Vivado. Sampled an analog input with the XADC and validated the conversion with an R-2R DAC, then implemented a digital filter verified with a step-response testbench, followed by derivation and frequency measurement stages.</p>
+							<div class="project-stack"><span class="stack-tag">VHDL</span><span class="stack-tag">Vivado</span><span class="stack-tag">Artix-7</span><span class="stack-tag">XADC</span></div>
 						</div>
 					</div>
+				</div>
 
-					<div class="project-card">
+				<div class="subsection-title">Analog &amp; RF Electronics</div>
+				<p class="group-desc">From transistor-level design to PCB and bench measurements.</p>
+				<div class="projects-grid">
+<div class="project-card">
 						<div class="project-img-wrap">
-							<img src="images/climate.png" alt="Climate Fresco Workshop" />
+							<img src="images/fm-boards.jpg" alt="FM receiver boards built on PCB and tested with an oscilloscope" />
 						</div>
 						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Workshop</span>
-							</div>
-							<h3 class="project-title">Climate Fresco Workshop Participant</h3>
-							<p class="project-desc">Participated in a Climate Fresco workshop, an interactive card-based activity exploring the causes and consequences of climate change — including global warming, biodiversity loss, pollution, and ecosystem impact. This experience strengthened my awareness of sustainability issues and the importance of collective action to protect the planet.</p>
+							<div class="project-meta"><span class="project-badge">Pair Project</span><span class="project-badge">2026</span></div>
+							<h3 class="project-title">FM Infrared Transmitter &amp; Receiver</h3>
+							<p class="project-desc">Design of a complete FM link through an infrared channel. Transmitter: astable VCO (about 200 kHz carrier) and optical stage. Receiver: selective cascode amplifier, differential pair with clipper, PLL demodulation, audio filter and class-AB power amplifier. Sized and simulated in PSpice, then built on PCB and measured on the bench, comparing theory, simulation and measurement.</p>
+							<div class="project-stack"><span class="stack-tag">PSpice</span><span class="stack-tag">KiCad</span><span class="stack-tag">PLL</span><span class="stack-tag">Analog</span></div>
 						</div>
 					</div>
-
-					<div class="project-card">
+<div class="project-card">
 						<div class="project-img-wrap">
-							<img src="images/electronics.png" alt="Electronics Fresco Workshop" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Workshop</span>
-							</div>
-							<h3 class="project-title">Electronics Fresco Workshop Participant</h3>
-							<p class="project-desc">Participated in an Electronics Fresco workshop exploring the history and evolution of electronics, including major branches such as microelectronics, robotics, and mechatronics, and the development of hardware and software over time. Also analyzed key electronic components, their functions, and their impact on modern technology. This workshop deepened my understanding of electronics' role in today's innovations and its continuous progress throughout history.</p>
-						</div>
-					</div>
-
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/poster.png" alt="Free Community Bookcase — Sustainable Development Project" />
+							<img src="images/ppg.jpeg" alt="Connected Cardiac Monitor — PPG signal chain" />
 						</div>
 						<div class="project-body">
 							<div class="project-meta">
 								<span class="project-badge">Group Project</span>
 							</div>
-							<h3 class="project-title">Free Community Bookcase — Sustainable Development Project</h3>
-							<p class="project-desc">Group project promoting sharing, inclusion, and access to reading. Designed a free public bookcase where anyone can take or leave a book, encouraging circulation and giving books a second life. The project also proposed reading-awareness initiatives: inclusive books, a book club, reading days, author meetings, and book donations to organizations in need — along with encouraging notes left inside books to motivate readers. The project highlights the role of collective action in making culture and education more accessible to all.</p>
+							<h3 class="project-title">Connected Cardiac Monitor (PPG)</h3>
+							<p class="project-desc">Developed a complete photoplethysmography (PPG) signal chain, from light capture to pathology detection. Designed the analog front-end: photodiode modeling for light-to-voltage conversion, a differential op-amp stage for signal amplification, and a Rauch filter for analog filtering. Modeled the ADC stage for digitization, followed by digital signal processing techniques to filter the signal and detect cardiac pathologies.</p>
+							<div class="project-stack">
+								<span class="stack-tag">MATLAB</span>
+								<span class="stack-tag">Quartus</span>
+							</div>
 						</div>
 					</div>
-
-				</div>
-			</div>
-			<a href="#" class="btn-back" data-back>← Back to Welcome</a>
-		</section>
-
-		<!-- ═══════════════════════════════════════════
-		     INTERNATIONAL MOBILITY
-		═══════════════════════════════════════════ -->
-		<section id="view-mobility" class="view">
-			<div class="page-header">
-				<p class="page-tag">03 / International Mobility</p>
-				<h2>International Mobility</h2>
-				<p class="page-desc">A personal journey across borders, cities, and cultures.</p>
-			</div>
-			<div class="page-content mobility-content">
-
-				<div class="mobility-story">
-					<p class="mobility-lead">Coming from Morocco, I began my academic journey in France in <strong>Paris</strong>, where I completed a preparatory class (ATS) at Lycée Lafayette. That first year abroad taught me to adapt to the French educational system while discovering the city — from Châtelet to the Eiffel Tower, Galeries Lafayette, the Champs-Élysées, and the countryside around Bergerac.</p>
-
-					<p>Later, a trip to <strong>Poitiers</strong> and its famous Futuroscope deepened my fascination with French culture and innovation.</p>
-
-					<p>Today, I continue my engineering studies in <strong>Toulouse</strong> at ENSEEIHT (Toulouse INP).</p>
-
-					<p>Along the way, language has been part of the journey too: French has been part of my education since childhood, I improved my English through movies and series, and I'm now learning Spanish at ENSEEIHT.</p>
-
-					<div class="mobility-languages">
-						<div class="lang-chip"><span class="lang-flag">🇫🇷</span> French <span class="lang-level">Fluent</span></div>
-						<div class="lang-chip"><span class="lang-flag">🇬🇧</span> English <span class="lang-level">Professional</span></div>
-						<div class="lang-chip"><span class="lang-flag">🇲🇦</span> Arabic <span class="lang-level">Native</span></div>
-						<div class="lang-chip"><span class="lang-flag">🇪🇸</span> Spanish <span class="lang-level">Learning</span></div>
-					</div>
-
-					<p class="mobility-closing">This international path has shaped my adaptability, cultural awareness, and communication skills — qualities I see as essential for working in a global engineering environment.</p>
-				</div>
-
-				<div class="mobility-gallery" data-animate>
-					<div class="gallery-item"><img src="images/mobility/1.png" alt="Paris" /><span class="gallery-caption">Paris</span></div>
-					<div class="gallery-item"><img src="images/mobility/2.png" alt="Paris" /><span class="gallery-caption">Paris</span></div>
-					<div class="gallery-item"><img src="images/mobility/3.png" alt="Paris" /><span class="gallery-caption">Paris</span></div>
-					<div class="gallery-item"><img src="images/mobility/4.jpeg" alt="Château de Biron" /><span class="gallery-caption">Château de Biron</span></div>
-					<div class="gallery-item"><img src="images/mobility/5.jpeg" alt="Toulouse" /><span class="gallery-caption">Toulouse</span></div>
-					<div class="gallery-item"><img src="images/mobility/6.jpeg" alt="Toulouse" /><span class="gallery-caption">Toulouse</span></div>
 				</div>
 
 			</div>
 			<a href="#" class="btn-back" data-back>← Back to Welcome</a>
 		</section>
+
+		
+
+		
 
 		<!-- ═══════════════════════════════════════════
 		     CAREER DEVELOPMENT
 		═══════════════════════════════════════════ -->
-		<section id="view-career" class="view">
+		<section id="view-skills" class="view">
 			<div class="page-header">
-				<p class="page-tag">04 / Career Development</p>
-				<h2>Career Development</h2>
-				<p class="page-desc">Internships, professional experiences and technical projects.</p>
+				<p class="page-tag">02 / Skills</p>
+				<h2>Skills</h2>
+				<p class="page-desc">The tools and languages I use in my projects.</p>
 			</div>
 			<div class="page-content">
-				<div class="subsection-title">Internships</div>
-				<div class="projects-grid">
+				<div class="skills-grid">
+					<div class="skill-card">
+						<h3 class="skill-title">Embedded AI</h3>
+						<div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">scikit-learn</span><span class="stack-tag">NumPy</span><span class="stack-tag">TinyML</span><span class="stack-tag">C / C++</span><span class="stack-tag">ESP32-S3</span></div>
+					</div>
+					<div class="skill-card">
+						<h3 class="skill-title">FPGA &amp; Digital</h3>
+						<div class="project-stack"><span class="stack-tag">VHDL</span><span class="stack-tag">Vivado</span><span class="stack-tag">Quartus</span><span class="stack-tag">Artix-7</span><span class="stack-tag">XADC</span><span class="stack-tag">Testbenches</span></div>
+					</div>
+					<div class="skill-card">
+						<h3 class="skill-title">Analog &amp; RF</h3>
+						<div class="project-stack"><span class="stack-tag">PSpice / OrCAD</span><span class="stack-tag">KiCad (schematic &amp; PCB)</span><span class="stack-tag">VCO / PLL</span><span class="stack-tag">Op-amp filters</span><span class="stack-tag">Bench measurements</span></div>
+					</div>
+					<div class="skill-card">
+						<h3 class="skill-title">Microcontrollers</h3>
+						<div class="project-stack"><span class="stack-tag">PIC18 (MPLAB)</span><span class="stack-tag">Arduino</span><span class="stack-tag">ESP32-S3</span><span class="stack-tag">UART</span></div>
+					</div>
+					<div class="skill-card">
+						<h3 class="skill-title">Tools</h3>
+						<div class="project-stack"><span class="stack-tag">MATLAB</span><span class="stack-tag">LabVIEW</span><span class="stack-tag">Git</span><span class="stack-tag">HTML / CSS / JS</span></div>
+					</div>
+				</div>
+				<div class="mobility-languages skills-languages">
+					<div class="lang-chip"><span class="lang-flag">🇫🇷</span> French <span class="lang-level">Fluent</span></div>
+					<div class="lang-chip"><span class="lang-flag">🇬🇧</span> English <span class="lang-level">Professional</span></div>
+					<div class="lang-chip"><span class="lang-flag">🇲🇦</span> Arabic <span class="lang-level">Native</span></div>
+					<div class="lang-chip"><span class="lang-flag">🇪🇸</span> Spanish <span class="lang-level">Learning</span></div>
+				</div>
+			</div>
+			<a href="#" class="btn-back" data-back>← Back to Welcome</a>
+		</section>
 
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/oncf.png" alt="Internship at the National Railway Office (ONCF)" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Internship</span>
-								<span class="project-badge">Discovery</span>
+		<section id="view-career" class="view">
+			<div class="page-header">
+				<p class="page-tag">03 / Journey</p>
+				<h2>Journey</h2>
+				<p class="page-desc">Education and internships, from Rabat to Toulouse.</p>
+			</div>
+			<div class="page-content">
+				<div class="subsection-title">Education</div>
+				<div class="timeline">
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-card">
+							<div class="timeline-meta"><span class="timeline-period">2025 — Present</span><span class="timeline-status">Current</span></div>
+							<div class="timeline-school-block">
+								<div class="timeline-school-logo">E</div>
+								<div><h3 class="timeline-school">ENSEEIHT — Toulouse INP</h3><p class="timeline-location">Toulouse, France</p></div>
 							</div>
-							<h3 class="project-title">Internship at the National Railway Office (ONCF)</h3>
-							<p class="project-desc">During my first internship, I had the opportunity to work at the National Railway Office (ONCF) in Morocco. This experience allowed me to discover the railway sector and understand its electrical infrastructure — particularly overhead catenary systems and electrical substations, focusing on how high-voltage energy is transformed into suitable voltage levels to power trains.<br /><br />
-							This internship gave me valuable insight into large-scale electrical systems and their role in transportation networks.</p>
-							<div class="project-stack">
-								<span class="stack-tag">Railway Electrical Systems</span>
-								<span class="stack-tag">Catenary Systems</span>
-								<span class="stack-tag">High Voltage</span>
-								<span class="stack-tag">Substations</span>
-							</div>
+							<p class="timeline-program">Electronics &amp; Electrical Engineering</p>
+							<p class="timeline-type">Analog and digital electronics, signal processing, FPGA, embedded systems. Graduation expected in 2028.</p>
 						</div>
 					</div>
-
-					<div class="project-card">
-						<div class="project-img-wrap">
-							<img src="images/one.png" alt="Internship at the National Electricity Office (ONE)" />
-						</div>
-						<div class="project-body">
-							<div class="project-meta">
-								<span class="project-badge">Internship</span>
-								<span class="project-badge">Final-Year Project</span>
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-card">
+							<div class="timeline-meta"><span class="timeline-period">2024 — 2025</span></div>
+							<div class="timeline-school-block">
+								<div class="timeline-school-logo">A</div>
+								<div><h3 class="timeline-school">Lycée Lafayette</h3><p class="timeline-location">Paris, France</p></div>
 							</div>
-							<h3 class="project-title">Internship at the National Electricity Office (ONE)</h3>
-							<p class="project-desc">Worked at the National Electricity Office (ONE) in Morocco on a project focused on the analysis and load control of electrical substations, primarily on low-voltage (230V) networks serving domestic and small industrial consumers.<br /><br />
-							Gained hands-on knowledge of the Moroccan electrical distribution network, from low to high voltage levels, through practical tasks including load measurements, maintenance operations, and performance evaluation of substations to assess their energy supply efficiency.<br /><br />
-							Contributed to replacing traditional meters with smart meters, and to fault detection in underground cables — identifying and locating electrical defects across distribution zones.<br /><br />
-							This experience strengthened my understanding of energy distribution, maintenance techniques, and fault analysis in real-world electrical systems.</p>
-							<div class="project-stack">
-								<span class="stack-tag">Electrical Distribution</span>
-								<span class="stack-tag">Low Voltage</span>
-								<span class="stack-tag">Smart Meters</span>
-								<span class="stack-tag">Fault Detection</span>
-							</div>
+							<p class="timeline-program">ATS Preparatory Class</p>
+							<p class="timeline-type">Mathematics and physics, preparing admission to an engineering school.</p>
 						</div>
 					</div>
-
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-card">
+							<div class="timeline-meta"><span class="timeline-period">2022 — 2024</span></div>
+							<div class="timeline-school-block">
+								<div class="timeline-school-logo">D</div>
+								<div><h3 class="timeline-school">DUT Electrical Engineering &amp; Industrial Computing</h3><p class="timeline-location">Rabat, Morocco</p></div>
+							</div>
+							<p class="timeline-program">Electronics</p>
+							<p class="timeline-type">Foundations in electronics, automation and programming; final-year quadcopter project.</p>
+						</div>
+					</div>
+				</div>
+				<div class="subsection-title journey-gap">Internships</div>
+				<div class="timeline">
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-card">
+							<div class="timeline-meta"><span class="timeline-period">Apr — Jul 2024</span><span class="timeline-status">Internship</span></div>
+							<div class="timeline-school-block">
+								<div class="timeline-school-logo">O</div>
+								<div><h3 class="timeline-school">National Electricity Office (ONE)</h3><p class="timeline-location">Rabat, Morocco</p></div>
+							</div>
+							<p class="timeline-program">Electrical substations</p>
+							<p class="timeline-type">Load analysis and control of low-voltage substations, smart-meter replacement and underground cable fault detection.</p>
+						</div>
+					</div>
+					<div class="timeline-item">
+						<div class="timeline-dot"></div>
+						<div class="timeline-card">
+							<div class="timeline-meta"><span class="timeline-period">Jun — Aug 2023</span><span class="timeline-status">Internship</span></div>
+							<div class="timeline-school-block">
+								<div class="timeline-school-logo">O</div>
+								<div><h3 class="timeline-school">National Railway Office (ONCF)</h3><p class="timeline-location">Rabat, Morocco</p></div>
+							</div>
+							<p class="timeline-program">Railway electrical infrastructure</p>
+							<p class="timeline-type">Discovery of overhead catenary systems and traction substations.</p>
+						</div>
+					</div>
 				</div>
 			</div>
 			<a href="#" class="btn-back" data-back>← Back to Welcome</a>
@@ -385,7 +334,7 @@
 		═══════════════════════════════════════════ -->
 		<section id="view-sport" class="view">
 			<div class="page-header">
-				<p class="page-tag">05 / Sport &amp; Activities</p>
+				<p class="page-tag">04 / Activities</p>
 				<h2>Sport &amp; Other Activities</h2>
 				<p class="page-desc">Sports, personal projects and interests outside academia.</p>
 			</div>
@@ -433,7 +382,7 @@
 		═══════════════════════════════════════════ -->
 		<section id="view-contact" class="view">
 			<div class="page-header">
-				<p class="page-tag">06 / Contact</p>
+				<p class="page-tag">05 / Contact</p>
 				<h2>Get in Touch</h2>
 				<p class="page-desc">A question, an opportunity? Feel free to reach out.</p>
 			</div>
