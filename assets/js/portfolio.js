@@ -62,13 +62,20 @@
 	}
 
 	/* Initialisation au chargement */
-	window.addEventListener('load', function () {
+	/* Sans attendre « load » : une ressource lente (police, grosse image, réseau instable) ne doit jamais laisser la page blanche */
+	var started = false;
+	function init() {
+		if (started) return;
+		started = true;
 		var hash = window.location.hash.slice(1);
 		/* Cacher toutes les vues sauf home par défaut */
 		views.forEach(function (v) { v.style.display = 'none'; });
 		showView(hash && document.getElementById('view-' + hash) ? hash : 'home');
 		document.body.classList.remove('is-preload');
-	});
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+	else init();
+	window.addEventListener('load', init);
 
 	/* Navigation navigateur (précédent / suivant) */
 	window.addEventListener('popstate', function (e) {
