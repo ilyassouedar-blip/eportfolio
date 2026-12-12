@@ -231,3 +231,20 @@ p { color: var(--ink); }
 
 #nav-toggle, #nav-toggle .nav-toggle-label { text-transform: none; letter-spacing: 0; box-shadow: none; line-height: 1; }
 #nav-toggle { border: 1px solid #36505a !important; min-width: 0; }
+
+/* ---------- Accueil : barre d'état façon instrument ---------- */
+.status-bar { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto 2.4rem; width: calc(100% - 7rem); display: flex; flex-wrap: wrap;
+	border: 1px solid #2a4651; border-radius: 4px; background: rgba(8,18,23,.85); }
+.status-item { display: flex; align-items: baseline; gap: .6rem; padding: .8rem 1.3rem; border-left: 1px solid #2a4651; font-family: var(--text); font-size: .92rem; }
+.status-item:first-child { border-left: 0; align-items: center; }
+.status-key { color: #7f9a94; font-size: .82rem; }
+.status-val { color: #f3f8f5; font-weight: 600; }
+.status-led { width: 9px; height: 9px; border-radius: 50%; background: var(--phos); box-shadow: 0 0 10px 2px rgba(61,220,151,.65); flex: none; }
+.status-open .status-val { color: var(--phos); }
+@media (max-width: 900px) {
+	.status-bar { width: calc(100% - 2.8rem); display: grid; grid-template-columns: 1fr 1fr; }
+	.status-item { border-left: 0; border-top: 1px solid #2a4651; padding: .7rem 1rem; flex-wrap: wrap; }
+	.status-item:first-child { grid-column: 1 / -1; border-top: 0; }
+	.status-item:nth-child(3) { border-left: 1px solid #2a4651; }
+	.status-item:last-child { grid-column: 1 / -1; }
+}
