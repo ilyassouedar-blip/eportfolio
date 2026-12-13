@@ -35,13 +35,14 @@
 		ctx.stroke();
 	}
 
+	var xEnd = 0;   /* limite droite des traces : colonne de gauche en mode trois colonnes */
 	function trace(fn, color, glow, width) {
 		ctx.save();
 		ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 		ctx.strokeStyle = color; ctx.lineWidth = width;
 		ctx.shadowColor = glow; ctx.shadowBlur = 10;
 		ctx.beginPath();
-		for (var x = 0; x <= W; x += 2) {
+		for (var x = 0; x <= xEnd; x += 2) {
 			var y = fn(x);
 			if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
 		}
@@ -64,7 +65,11 @@
 		ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 		grid();
 
-		var span = Math.max(W, 900);
+		var leftEl = document.querySelector('.hero-left');
+		var three = !!(leftEl && leftEl.offsetWidth > 0);
+		var L = three ? leftEl.getBoundingClientRect().right - c.getBoundingClientRect().left : 0;
+		xEnd = three ? Math.min(W, L + 40) : W;
+		var span = three ? Math.max(L, 420) * 1.6 : Math.max(W, 900);
 		/* message : sinusoïde lente ; porteuse modulée en fréquence par ce message */
 		var msg = function (x) { return Math.sin((x / span) * Math.PI * 2 * 1.6 - t * 0.9); };
 		var phase = function (x) {
@@ -81,10 +86,18 @@
 		ctx.globalAlpha = 1;
 
 		/* voile pour garder le texte lisible à gauche */
-		var v = ctx.createLinearGradient(0, 0, W, 0);
+		var v;
+		if (three) {
+			v = ctx.createLinearGradient(Math.max(0, L - 100), 0, Math.max(L + 10, 1), 0);
+			v.addColorStop(0, 'rgba(12,26,33,0)'); v.addColorStop(1, 'rgba(12,26,33,0.97)');
+			ctx.fillStyle = v; ctx.fillRect(Math.max(0, L - 100), 0, W, H);
+			v = null;
+		} else {
+		v = ctx.createLinearGradient(0, 0, W, 0);
 		var te = W < 700 ? 1 : Math.min(0.66, 700 / W); /* le texte reste sur fond calme, les traces vivent à droite */
 		v.addColorStop(0, 'rgba(12,26,33,0.97)'); v.addColorStop(te, W < 700 ? 'rgba(12,26,33,0.82)' : 'rgba(12,26,33,0.93)'); v.addColorStop(Math.min(1, te + 0.18), 'rgba(12,26,33,0.1)'); v.addColorStop(1, 'rgba(12,26,33,0)');
 		ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+		}
 		/* fondu bas vers le fond de l'accueil */
 		var f = ctx.createLinearGradient(0, H * 0.7, 0, H);
 		f.addColorStop(0, 'rgba(12,26,33,0)'); f.addColorStop(1, 'rgba(12,26,33,1)');
@@ -93,14 +106,16 @@
 
 		/* lecture façon oscilloscope, en haut à droite */
 		var tx = Math.max(W - 372, W * 0.52), ty = 22;
+		var sx = three ? 28 : 112, sy = three ? 18 : 0;   /* en trois colonnes : lecture empilée à gauche */
+		if (three) tx = 28;
 		if (W >= 700) {
 		ctx.save();
 		ctx.font = '600 12px "Instrument Sans", sans-serif';
 		ctx.textBaseline = 'top';
 		ctx.fillStyle = demod > 0.5 ? 'rgba(255,176,32,0.35)' : '#ffb020'; ctx.fillText('1   2.00 V/div', tx, ty);
-		ctx.fillStyle = '#3ddc97'; ctx.fillText('2   1.00 V/div', tx + 112, ty);
-		ctx.fillStyle = 'rgba(201,216,211,0.8)'; ctx.fillText('50.0 \u00b5s/div', tx + 224, ty);
-		ctx.fillStyle = 'rgba(201,216,211,0.55)'; ctx.fillText(demod > 0.5 ? 'DEMOD  message out' : 'FM  fc \u2248 200 kHz', tx + 224, ty + 18);
+		ctx.fillStyle = '#3ddc97'; ctx.fillText('2   1.00 V/div', three ? tx : tx + 112, three ? ty + sy : ty);
+		ctx.fillStyle = 'rgba(201,216,211,0.8)'; ctx.fillText('50.0 \u00b5s/div', three ? tx : tx + 224, three ? ty + 2 * sy : ty);
+		ctx.fillStyle = 'rgba(201,216,211,0.55)'; ctx.fillText(demod > 0.5 ? 'DEMOD  message out' : 'FM  fc \u2248 200 kHz', three ? tx : tx + 224, three ? ty + 3 * sy : ty + 18);
 		/* repère de déclenchement */
 		ctx.fillStyle = '#ffb020';
 		ctx.beginPath(); ctx.moveTo(0, H * 0.40 - 6); ctx.lineTo(10, H * 0.40); ctx.lineTo(0, H * 0.40 + 6); ctx.fill();
